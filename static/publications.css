@@ -1,0 +1,60 @@
+#publications ul + .year-header {
+    margin-top: 1rem;
+}
+
+.year-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.7rem 0 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.year-toggle span {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--link-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.year-toggle:hover span {
+    text-decoration: underline;
+}
+
+.year-toggle span::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.year-toggle[aria-expanded="true"] span::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+@media screen {
+    .paper-collapsed {
+        display: none;
+    }
+}
+
+@media print {
+    .year-toggle span {
+        display: none;
+    }
+
+    #publications, #publications .publication {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
